@@ -23,6 +23,11 @@ cd ec2-static-website
 git pull && ./deploy.sh
 ```
 
+## Monitoring
+A CloudWatch alarm watches the web server's CPU utilization and sends an email through SNS
+when the average exceeds 70% over 5 minutes. I tested it by generating CPU load with `yes`,
+which moved the alarm from OK to In alarm and triggered the email.
+
 ## Screenshots
 _Add: EC2 instance, security group rules, the site open in the browser._
 
